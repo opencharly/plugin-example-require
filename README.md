@@ -54,7 +54,7 @@ Then author the verb in a plan; the peer words arrive as data:
   `NewProvider()`/`NewMeta()`), `schema/examplerequire.cue` (the self-contained
   `#ExamplerequireInput`), `cmd/serve/main.go` (the out-of-process shim).
 - `charly.yml` — the root project manifest (`discover: candy`).
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
