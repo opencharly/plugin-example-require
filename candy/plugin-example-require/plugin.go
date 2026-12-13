@@ -28,8 +28,6 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.269.0001"
-
 // NewProvider returns the examplerequire provider.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
@@ -37,8 +35,9 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // (via sdk.NewMeta → BuildCapabilities, which compiles the schema standalone, failing
 // loudly if broken). The declared PEER requirements live in the candy manifest
 // (`plugin.requires:`), NOT here — the manifest is THE authored source the host reads.
+// The release Describe serves is the one the build injects (D-PLUG-3).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "examplerequire", InputDef: "#ExamplerequireInput"}},
 		schemaFS)
 }
